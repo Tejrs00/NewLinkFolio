@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkFolio - Complete User Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #fef2f2, #fff7ed, #fefce8);
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .step-indicator {
+            transition: all 0.3s ease;
+        }
+        
+        .step-indicator.active {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+        }
+        
+        .step-indicator.completed {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="glass-effect border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center justify-between mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="flex items-center space-x-4">
+                    <!-- JSS Logo -->
+                    <img 
+                        src="jss-logo.png" 
+                        alt="JSS Academy of Technical Education Logo" 
+                        class="w-12 h-12 object-contain"
+                    />
+                    
+                    <!-- Title -->
+                    <div class="flex flex-col">
+                        <h1 class="text-2xl font-bold gradient-text">LinkFolio</h1>
+                        <span class="text-xs text-gray-600 font-medium">JSSATE Bengaluru</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step Indicator -->
+            <div class="flex items-center gap-2">
+                <div class="step-indicator w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium bg-gray-200 text-gray-600" data-step="signup">
+                    1
+                </div>
+                <div class="w-8 h-0.5 bg-gray-200"></div>
+                <div class="step-indicator w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium bg-gray-200 text-gray-600" data-step="profile">
+                    2
+                </div>
+                <div class="w-8 h-0.5 bg-gray-200"></div>
+                <div class="step-indicator w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium bg-gray-200 text-gray-600" data-step="portfolio">
+                    3
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex items-center gap-4">
+                <button onclick="showPage('home')" class="px-4 py-2 rounded-lg transition-colors text-gray-600 hover:text-red-700 hover:bg-red-50">
+                    Home
+                </button>
+                <button onclick="showPage('signup')" class="px-4 py-2 rounded-lg transition-colors text-gray-600 hover:text-red-700 hover:bg-red-50">
+                    Signup
+                </button>
+                <button onclick="showPage('profile')" class="px-4 py-2 rounded-lg transition-colors text-gray-600 hover:text-red-700 hover:bg-red-50">
+                    Profile Setup
+                </button>
+                <button onclick="showPage('portfolio')" class="px-4 py-2 rounded-lg transition-colors text-gray-600 hover:text-red-700 hover:bg-red-50">
+                    Portfolio
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <div class="hero-gradient min-h-screen flex items-center justify-center">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="flex flex-col items-center mb-8">
+                    <!-- JSS Logo -->
+                    <img 
+                        src="jss-logo.png" 
+                        alt="JSS Academy of Technical Education Logo" 
+                        class="w-32 h-32 object-contain mb-4"
+                    />
+                    <span class="text-lg text-gray-600 font-medium">JSS Academy of Technical Education</span>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+                    Welcome to <span class="gradient-text">LinkFolio</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                    Your professional networking platform. Create your account, set up your profile, and showcase your professional portfolio.
+                </p>
+                <div class="flex justify-center">
+                    <button onclick="showPage('signup')" class="bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white px-8 py-4 rounded-lg font-medium transition-all duration-200 text-lg">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="page">
+        <div class="hero-gradient min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <!-- Header -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-6 overflow-hidden">
+                        <img 
+                            src="jss-logo.png" 
+                            alt="JSS Academy of Technical Education Logo" 
+                            class="w-16 h-16 object-cover rounded-full"
+                        />
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">
+                        Join <span class="gradient-text">LinkFolio</span>
+                    </h2>
+                    <p class="text-gray-600">Create your account and start building your professional network</p>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                    <form id="signup-form" class="space-y-6">
+                        <!-- Username Field -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="user" class="h-5 w-5 text-gray-400"></i>
+                                </div>
+                                <input type="text" id="username" placeholder="Enter your username" 
+                                       class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            </div>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="mail" class="h-5 w-5 text-gray-400"></i>
+                                </div>
+                                <input type="email" id="email" placeholder="Enter your email" 
+                                       class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="lock" class="h-5 w-5 text-gray-400"></i>
+                                </div>
+                                <input type="password" id="password" placeholder="Enter your password" 
+                                       class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            Create Account
+                        </button>
+                    </form>
+
+                    <div class="mt-6 text-center">
+                        <p class="text-gray-600">
+                            Already have an account? <a href="#" class="font-medium text-red-700 hover:text-red-800">Sign in here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Setup Page -->
+    <div id="profile-page" class="page">
+        <div class="hero-gradient min-h-screen py-8">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">
+                        Complete Your <span class="gradient-text">Profile</span>
+                    </h2>
+                    <p class="text-gray-600">Fill in your professional details to create your portfolio</p>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3 px-4 py-2 rounded-lg bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-red-600">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-medium">Personal Info</span>
+                        </div>
+                        <div class="w-8 h-0.5 mx-2 bg-red-500"></div>
+                        <div class="flex items-center gap-3 px-4 py-2 rounded-lg bg-red-100 text-red-700">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-red-600">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-medium">Education</span>
+                        </div>
+                        <div class="w-8 h-0.5 mx-2 bg-gray-200"></div>
+                        <div class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-500">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-200">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-medium">Experience</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Start Notice -->
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="lightbulb" class="w-5 h-5 text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-900 mb-2">Quick Start Guide</h3>
+                            <p class="text-blue-800 mb-3">Fill in the <strong>required fields</strong> (marked with *) to create your profile quickly. You can complete other sections later or skip them entirely.</p>
+                            <div class="flex items-center gap-4 text-sm text-blue-700">
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium">Required</span>
+                                    <span>Must fill to continue</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs font-medium">Optional</span>
+                                    <span>Can skip for later</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Setup Form -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                    <!-- Profile Picture Upload -->
+                    <div class="bg-gray-50 rounded-xl p-6 border-2 border-dashed border-gray-300 mb-8">
+                        <div class="text-center">
+                            <div id="profile-preview" class="w-32 h-32 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-red-200 shadow-lg">
+                                <i data-lucide="camera" class="w-12 h-12 text-red-600"></i>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Profile Picture</h4>
+                            <p class="text-gray-600 mb-4">Upload a professional photo of yourself</p>
+                            <input type="file" id="profile-picture" accept="image/*" class="hidden">
+                            <button onclick="document.getElementById('profile-picture').click()" class="bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center gap-2 mx-auto">
+                                <i data-lucide="upload" class="w-5 h-5"></i>
+                                Upload Photo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Personal Information</h3>
+                            <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">Required</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                <input type="text" id="firstName" placeholder="Enter your first name" 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" id="lastName" placeholder="Enter your last name" 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" id="profileEmail" placeholder="Enter your email" 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" id="phone" placeholder="Enter your phone number" 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                                <input type="text" id="location" placeholder="e.g., Bangalore, Karnataka - 560060" 
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Objective *</label>
+                                <textarea rows="4" id="objective" placeholder="Write a brief objective about your career goals and aspirations..." 
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none bg-white"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Education</h3>
+                            <div class="flex items-center gap-2">
+                                <button onclick="skipSection('education')" class="text-gray-500 hover:text-gray-700 text-sm font-medium underline">
+                                    Skip for later
+                                </button>
+                            </div>
+                        </div>
+                        <div id="education-section">
+                            <div class="education-item border border-gray-200 rounded-lg p-4 mb-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Level *</label>
+                                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                            <option value="">Select Level</option>
+                                            <option value="Engineering">Engineering</option>
+                                            <option value="12th/PU">12th/PU</option>
+                                            <option value="10th/SLC">10th/SLC</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Grade/CGPA</label>
+                                        <input type="text" placeholder="e.g., 8.5 or 92.8%" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Institution *</label>
+                                        <input type="text" placeholder="Enter institution name" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Degree/Stream</label>
+                                        <input type="text" placeholder="e.g., Computer Science Engineering" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Start Year</label>
+                                        <input type="number" placeholder="e.g., 2022" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">End Year</label>
+                                        <input type="number" placeholder="e.g., 2026" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="addEducation()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4 inline mr-2"></i>Add Education
+                        </button>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Experience</h3>
+                            <div class="flex items-center gap-2">
+                                <button onclick="skipSection('experience')" class="text-gray-500 hover:text-gray-700 text-sm font-medium underline">
+                                    Skip for later
+                                </button>
+                            </div>
+                        </div>
+                        <div id="experience-section">
+                            <div class="experience-item border border-gray-200 rounded-lg p-4 mb-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Company *</label>
+                                        <input type="text" placeholder="Enter company name" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Role *</label>
+                                        <input type="text" placeholder="Enter your role" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
+                                        <input type="text" placeholder="e.g., Jun 2024" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">End Date</label>
+                                        <input type="text" placeholder="e.g., Aug 2024 or Present" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                                        <textarea rows="3" placeholder="Describe your role and achievements..." 
+                                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none bg-white"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="addExperience()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4 inline mr-2"></i>Add Experience
+                        </button>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Projects</h3>
+                            <div class="flex items-center gap-2">
+                                <button onclick="skipSection('projects')" class="text-gray-500 hover:text-gray-700 text-sm font-medium underline">
+                                    Skip for later
+                                </button>
+                            </div>
+                        </div>
+                        <div id="projects-section">
+                            <div class="project-item border border-gray-200 rounded-lg p-4 mb-4">
+                                <div class="grid grid-cols-1 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Project Title *</label>
+                                        <input type="text" placeholder="Enter project title" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                                        <textarea rows="3" placeholder="Describe your project..." 
+                                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none bg-white"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Tech Stack</label>
+                                        <input type="text" placeholder="e.g., React, Node.js, MongoDB" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">GitHub Link</label>
+                                            <input type="url" placeholder="https://github.com/username/project" 
+                                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Demo Link</label>
+                                            <input type="url" placeholder="https://project-demo.com" 
+                                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="addProject()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4 inline mr-2"></i>Add Project
+                        </button>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Skills</h3>
+                            <div class="flex items-center gap-2">
+                                <button onclick="skipSection('skills')" class="text-gray-500 hover:text-gray-700 text-sm font-medium underline">
+                                    Skip for later
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" id="skill-input" placeholder="Enter a skill and press Enter" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                        <div id="skills-container" class="flex flex-wrap gap-2 mb-4">
+                            <!-- Skills will be added here -->
+                        </div>
+                    </div>
+
+                    <!-- Interested Jobs -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Interested Jobs</h3>
+                            <div class="flex items-center gap-2">
+                                <button onclick="skipSection('jobs')" class="text-gray-500 hover:text-gray-700 text-sm font-medium underline">
+                                    Skip for later
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" id="job-input" placeholder="Enter a job title and press Enter" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                        <div id="jobs-container" class="flex flex-wrap gap-2 mb-4">
+                            <!-- Jobs will be added here -->
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center justify-between mt-8 pt-6 border-t border-gray-200">
+                        <button onclick="showPage('signup')" class="px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-gray-200 text-gray-700 hover:bg-gray-300">
+                            Previous
+                        </button>
+                        <div class="flex items-center gap-3">
+                            <button onclick="completeProfileLater()" class="px-6 py-3 rounded-lg font-medium transition-all duration-200 border-2 border-gray-300 text-gray-700 hover:bg-gray-50">
+                                Complete Later
+                            </button>
+                            <button onclick="completeProfile()" class="bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200">
+                                Complete Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div id="portfolio-page" class="page">
+        <div class="flex">
+            <!-- Sidebar -->
+            <div class="w-64 transition-all duration-300 bg-white border-r border-gray-200 min-h-screen sticky top-16">
+                <div class="p-4">
+                <!-- Sidebar Header -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-3">
+                        <!-- JSS Logo -->
+                        <img 
+                            src="jss-logo.png" 
+                            alt="JSS Academy of Technical Education Logo" 
+                            class="w-10 h-10 object-contain"
+                        />
+                        
+                        <h2 class="text-xl font-bold text-gray-900">LinkFolio</h2>
+                    </div>
+                </div>
+
+                    <!-- Navigation Tabs -->
+                    <nav class="space-y-2">
+                        <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md" data-tab="Portfolio">
+                            <i data-lucide="user" class="w-5 h-5 flex-shrink-0"></i>
+                            <span class="font-medium">Portfolio</span>
+                        </button>
+                        <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-red-700" data-tab="Edit Portfolio">
+                            <i data-lucide="edit-3" class="w-5 h-5 flex-shrink-0"></i>
+                            <span class="font-medium">Edit Portfolio</span>
+                        </button>
+                        <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-red-700" data-tab="AlumniLink">
+                            <i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
+                            <span class="font-medium">AlumniLink</span>
+                        </button>
+                        <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-red-700" data-tab="Messaging">
+                            <i data-lucide="message-square" class="w-5 h-5 flex-shrink-0"></i>
+                            <span class="font-medium">Messaging</span>
+                        </button>
+                        <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-red-700" data-tab="Notification">
+                            <i data-lucide="bell" class="w-5 h-5 flex-shrink-0"></i>
+                            <span class="font-medium">Notification</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="flex-1">
+                <div class="hero-gradient min-h-screen">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                        <!-- Portfolio Content -->
+                        <div id="portfolio-content" class="space-y-8">
+                            <!-- Loading State -->
+                            <div id="portfolio-loading" class="flex items-center justify-center py-12">
+                                <div class="w-8 h-8 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></div>
+                                <span class="ml-3 text-gray-600">Loading your portfolio...</span>
+                            </div>
+
+                            <!-- No Profile State -->
+                            <div id="no-profile" class="text-center py-12 hidden">
+                                <div class="w-24 h-24 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <span class="text-4xl">👤</span>
+                                </div>
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">No Profile Found</h2>
+                                <p class="text-gray-600 text-lg mb-6">
+                                    Please complete your profile setup to view your portfolio.
+                                </p>
+                                <button onclick="showPage('profile')" class="bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200">
+                                    Setup Profile
+                                </button>
+                            </div>
+
+                            <!-- Portfolio Display -->
+                            <div id="portfolio-display" class="hidden">
+                                <!-- Header Section -->
+                                <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-12">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <h1 id="portfolio-name" class="text-6xl md:text-7xl lg:text-8xl font-bold text-gray-900 mb-6 leading-tight">
+                                                <!-- Name will be populated here -->
+                                            </h1>
+                                            <div class="flex flex-wrap items-center gap-6 text-gray-600 text-lg">
+                                                <div class="flex items-center gap-3">
+                                                    <span class="text-xl">📞</span>
+                                                    <span id="portfolio-phone"><!-- Phone will be populated here --></span>
+                                                </div>
+                                                <div class="flex items-center gap-3">
+                                                    <span class="text-xl">✉️</span>
+                                                    <span id="portfolio-email"><!-- Email will be populated here --></span>
+                                                </div>
+                                                <div class="flex items-center gap-3">
+                                                    <span class="text-xl">📍</span>
+                                                    <span id="portfolio-location"><!-- Location will be populated here --></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ml-12">
+                                            <div id="portfolio-avatar" class="w-48 h-48 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center overflow-hidden border-4 border-red-200 shadow-lg">
+                                                <!-- Avatar will be populated here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Objective Section -->
+                                <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Objective</h2>
+                                    <p id="portfolio-objective" class="text-gray-700 leading-relaxed">
+                                        <!-- Objective will be populated here -->
+                                    </p>
+                                </div>
+
+                                <!-- Education Section -->
+                                <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Education</h2>
+                                    <div id="portfolio-education" class="space-y-6">
+                                        <!-- Education items will be populated here -->
+                                    </div>
+                                </div>
+
+                                <!-- Two Column Layout -->
+                                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                    <!-- Left Column -->
+                                    <div class="lg:col-span-2 space-y-8">
+                                        <!-- Experience Section -->
+                                        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                                            <div class="flex items-center gap-3 mb-6">
+                                                <i data-lucide="briefcase" class="w-6 h-6 text-red-600"></i>
+                                                <h2 class="text-2xl font-bold text-gray-900">Experience</h2>
+                                            </div>
+                                            <div id="portfolio-experience" class="space-y-6">
+                                                <!-- Experience items will be populated here -->
+                                            </div>
+                                        </div>
+
+                                        <!-- Projects Section -->
+                                        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                                            <div class="flex items-center gap-3 mb-6">
+                                                <i data-lucide="code" class="w-6 h-6 text-red-600"></i>
+                                                <h2 class="text-2xl font-bold text-gray-900">Projects</h2>
+                                            </div>
+                                            <div id="portfolio-projects" class="space-y-6">
+                                                <!-- Projects will be populated here -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column -->
+                                    <div class="space-y-8">
+                                        <!-- Skills Section -->
+                                        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-6">
+                                            <div class="flex items-center gap-3 mb-6">
+                                                <i data-lucide="star" class="w-6 h-6 text-red-600"></i>
+                                                <h2 class="text-xl font-bold text-gray-900">Skills</h2>
+                                            </div>
+                                            <div id="portfolio-skills" class="flex flex-wrap gap-2">
+                                                <!-- Skills will be populated here -->
+                                            </div>
+                                        </div>
+
+                                        <!-- Interested Jobs Section -->
+                                        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-6">
+                                            <div class="flex items-center gap-3 mb-6">
+                                                <i data-lucide="briefcase" class="w-6 h-6 text-red-600"></i>
+                                                <h2 class="text-xl font-bold text-gray-900">Interested Jobs</h2>
+                                            </div>
+                                            <div id="portfolio-jobs" class="space-y-3">
+                                                <!-- Jobs will be populated here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Other Tabs Content -->
+                        <div id="other-content" class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8 hidden">
+                            <div class="text-center py-12">
+                                <div class="w-24 h-24 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <span class="text-4xl">🎯</span>
+                                </div>
+                                <h2 id="workspace-title" class="text-2xl font-bold text-gray-900 mb-4">
+                                    Workspace
+                                </h2>
+                                <p id="workspace-description" class="text-gray-600 text-lg mb-6">
+                                    This is where your content will be displayed.
+                                </p>
+                                <div class="flex flex-wrap justify-center gap-3">
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">
+                                        Coming Soon
+                                    </span>
+                                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                                        Under Development
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.add('active');
+
+            // Update step indicators
+            updateStepIndicators(pageName);
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Update step indicators
+        function updateStepIndicators(currentPage) {
+            const steps = ['signup', 'profile', 'portfolio'];
+            const currentIndex = steps.indexOf(currentPage);
+
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                indicator.classList.remove('active', 'completed');
+                
+                if (index < currentIndex) {
+                    indicator.classList.add('completed');
+                } else if (index === currentIndex) {
+                    indicator.classList.add('active');
+                }
+            });
+        }
+
+        // Signup form submission
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Simple validation
+            if (!username || !email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Simulate account creation
+            alert('Account created successfully!');
+            
+            // Navigate to profile setup
+            showPage('profile');
+        });
+
+        // Sidebar tab functionality
+        const sidebarTabs = document.querySelectorAll('.sidebar-tab');
+        const portfolioContent = document.getElementById('portfolio-content');
+        const otherContent = document.getElementById('other-content');
+        const workspaceTitle = document.getElementById('workspace-title');
+        const workspaceDescription = document.getElementById('workspace-description');
+
+        sidebarTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                sidebarTabs.forEach(t => {
+                    t.classList.remove('bg-gradient-to-r', 'from-red-600', 'to-red-700', 'text-white', 'shadow-md');
+                    t.classList.add('text-gray-700', 'hover:bg-gray-100', 'hover:text-red-700');
+                });
+
+                // Add active class to clicked tab
+                tab.classList.remove('text-gray-700', 'hover:bg-gray-100', 'hover:text-red-700');
+                tab.classList.add('bg-gradient-to-r', 'from-red-600', 'to-red-700', 'text-white', 'shadow-md');
+
+                // Show/hide content based on tab
+                const tabName = tab.getAttribute('data-tab');
+                if (tabName === 'Portfolio') {
+                    portfolioContent.classList.remove('hidden');
+                    otherContent.classList.add('hidden');
+                } else {
+                    portfolioContent.classList.add('hidden');
+                    otherContent.classList.remove('hidden');
+                    workspaceTitle.textContent = `${tabName} Workspace`;
+                    workspaceDescription.textContent = `This is where your ${tabName.toLowerCase()} content will be displayed.`;
+                }
+            });
+        });
+
+        // Global variables
+        let userProfile = null;
+        let skills = [];
+        let jobs = [];
+
+        // Profile picture upload
+        document.getElementById('profile-picture').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('profile-preview');
+                    preview.innerHTML = `<img src="${e.target.result}" class="w-32 h-32 rounded-full object-cover border-4 border-red-200 shadow-lg" alt="Profile Preview">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Skills management
+        document.getElementById('skill-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const skill = this.value.trim();
+                if (skill && !skills.includes(skill)) {
+                    skills.push(skill);
+                    updateSkillsDisplay();
+                    this.value = '';
+                }
+            }
+        });
+
+        function updateSkillsDisplay() {
+            const container = document.getElementById('skills-container');
+            container.innerHTML = skills.map(skill => `
+                <span class="bg-gradient-to-r from-red-100 to-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-2">
+                    ${skill}
+                    <button onclick="removeSkill('${skill}')" class="text-red-500 hover:text-red-700">
+                        <i data-lucide="x" class="w-3 h-3"></i>
+                    </button>
+                </span>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function removeSkill(skill) {
+            skills = skills.filter(s => s !== skill);
+            updateSkillsDisplay();
+        }
+
+        // Jobs management
+        document.getElementById('job-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const job = this.value.trim();
+                if (job && !jobs.includes(job)) {
+                    jobs.push(job);
+                    updateJobsDisplay();
+                    this.value = '';
+                }
+            }
+        });
+
+        function updateJobsDisplay() {
+            const container = document.getElementById('jobs-container');
+            container.innerHTML = jobs.map(job => `
+                <span class="bg-gradient-to-r from-red-100 to-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-2">
+                    ${job}
+                    <button onclick="removeJob('${job}')" class="text-red-500 hover:text-red-700">
+                        <i data-lucide="x" class="w-3 h-3"></i>
+                    </button>
+                </span>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function removeJob(job) {
+            jobs = jobs.filter(j => j !== job);
+            updateJobsDisplay();
+        }
+
+        // Add education
+        function addEducation() {
+            const container = document.getElementById('education-section');
+            const newItem = document.createElement('div');
+            newItem.className = 'education-item border border-gray-200 rounded-lg p-4 mb-4';
+            newItem.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="font-medium text-gray-900">Education Entry</h4>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-500 hover:text-red-700">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Level *</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                            <option value="">Select Level</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="12th/PU">12th/PU</option>
+                            <option value="10th/SLC">10th/SLC</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Grade/CGPA</label>
+                        <input type="text" placeholder="e.g., 8.5 or 92.8%" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Institution *</label>
+                        <input type="text" placeholder="Enter institution name" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Degree/Stream</label>
+                        <input type="text" placeholder="e.g., Computer Science Engineering" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Start Year</label>
+                        <input type="number" placeholder="e.g., 2022" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">End Year</label>
+                        <input type="number" placeholder="e.g., 2026" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                </div>
+            `;
+            container.appendChild(newItem);
+            lucide.createIcons();
+        }
+
+        // Add experience
+        function addExperience() {
+            const container = document.getElementById('experience-section');
+            const newItem = document.createElement('div');
+            newItem.className = 'experience-item border border-gray-200 rounded-lg p-4 mb-4';
+            newItem.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="font-medium text-gray-900">Experience Entry</h4>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-500 hover:text-red-700">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Company *</label>
+                        <input type="text" placeholder="Enter company name" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Role *</label>
+                        <input type="text" placeholder="Enter your role" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
+                        <input type="text" placeholder="e.g., Jun 2024" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">End Date</label>
+                        <input type="text" placeholder="e.g., Aug 2024 or Present" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        <textarea rows="3" placeholder="Describe your role and achievements..." 
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none bg-white"></textarea>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newItem);
+            lucide.createIcons();
+        }
+
+        // Add project
+        function addProject() {
+            const container = document.getElementById('projects-section');
+            const newItem = document.createElement('div');
+            newItem.className = 'project-item border border-gray-200 rounded-lg p-4 mb-4';
+            newItem.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="font-medium text-gray-900">Project Entry</h4>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-500 hover:text-red-700">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Project Title *</label>
+                        <input type="text" placeholder="Enter project title" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        <textarea rows="3" placeholder="Describe your project..." 
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none bg-white"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tech Stack</label>
+                        <input type="text" placeholder="e.g., React, Node.js, MongoDB" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">GitHub Link</label>
+                            <input type="url" placeholder="https://github.com/username/project" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Demo Link</label>
+                            <input type="url" placeholder="https://project-demo.com" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newItem);
+            lucide.createIcons();
+        }
+
+        // Complete profile
+        function completeProfile() {
+            // Collect all form data
+            const profileData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('profileEmail').value,
+                phone: document.getElementById('phone').value,
+                location: document.getElementById('location').value,
+                objective: document.getElementById('objective').value,
+                profilePicture: document.getElementById('profile-picture').files[0] ? 
+                    document.getElementById('profile-preview').querySelector('img')?.src : null,
+                education: collectEducationData(),
+                experience: collectExperienceData(),
+                projects: collectProjectsData(),
+                skills: skills,
+                interestedJobs: jobs
+            };
+
+            // Validate required fields
+            if (!profileData.firstName || !profileData.lastName || !profileData.email || !profileData.phone || !profileData.location || !profileData.objective) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('linkfolioProfile', JSON.stringify(profileData));
+            
+            // Show success message
+            alert('Profile completed successfully!');
+            
+            // Navigate to portfolio
+            showPage('portfolio');
+            loadPortfolio();
+        }
+
+        // Complete profile later (with minimal required data)
+        function completeProfileLater() {
+            // Collect only required form data
+            const profileData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('profileEmail').value,
+                phone: document.getElementById('phone').value,
+                location: document.getElementById('location').value,
+                objective: document.getElementById('objective').value,
+                profilePicture: document.getElementById('profile-picture').files[0] ? 
+                    document.getElementById('profile-preview').querySelector('img')?.src : null,
+                education: [],
+                experience: [],
+                projects: [],
+                skills: [],
+                interestedJobs: [],
+                isIncomplete: true // Flag to indicate incomplete profile
+            };
+
+            // Validate required fields
+            if (!profileData.firstName || !profileData.lastName || !profileData.email || !profileData.phone || !profileData.location || !profileData.objective) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('linkfolioProfile', JSON.stringify(profileData));
+            
+            // Show success message
+            alert('Profile created successfully! You can complete the remaining sections later from your portfolio.');
+            
+            // Navigate to portfolio
+            showPage('portfolio');
+            loadPortfolio();
+        }
+
+        // Skip section functionality
+        function skipSection(sectionName) {
+            const sectionElement = document.querySelector(`#${sectionName}-section`);
+            if (sectionElement) {
+                sectionElement.style.display = 'none';
+                
+                // Show a message that section was skipped
+                const skipMessage = document.createElement('div');
+                skipMessage.className = 'bg-gray-50 border border-gray-200 rounded-lg p-4 mb-4 text-center';
+                skipMessage.innerHTML = `
+                    <div class="flex items-center justify-center gap-2 text-gray-600">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span class="text-sm font-medium">${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)} section skipped - you can complete this later</span>
+                    </div>
+                `;
+                sectionElement.parentNode.insertBefore(skipMessage, sectionElement);
+                lucide.createIcons();
+            }
+        }
+
+        function collectEducationData() {
+            const educationItems = document.querySelectorAll('.education-item');
+            return Array.from(educationItems).map(item => {
+                const inputs = item.querySelectorAll('input, select');
+                return {
+                    level: inputs[0].value,
+                    grade: inputs[1].value,
+                    institution: inputs[2].value,
+                    degree: inputs[3].value,
+                    startYear: inputs[4].value,
+                    endYear: inputs[5].value
+                };
+            }).filter(edu => edu.level && edu.institution);
+        }
+
+        function collectExperienceData() {
+            const experienceItems = document.querySelectorAll('.experience-item');
+            return Array.from(experienceItems).map(item => {
+                const inputs = item.querySelectorAll('input, textarea');
+                return {
+                    company: inputs[0].value,
+                    role: inputs[1].value,
+                    startDate: inputs[2].value,
+                    endDate: inputs[3].value,
+                    description: inputs[4].value
+                };
+            }).filter(exp => exp.company && exp.role);
+        }
+
+        function collectProjectsData() {
+            const projectItems = document.querySelectorAll('.project-item');
+            return Array.from(projectItems).map(item => {
+                const inputs = item.querySelectorAll('input, textarea');
+                return {
+                    title: inputs[0].value,
+                    description: inputs[1].value,
+                    techStack: inputs[2].value,
+                    githubLink: inputs[3].value,
+                    demoLink: inputs[4].value
+                };
+            }).filter(project => project.title);
+        }
+
+        // Load portfolio
+        function loadPortfolio() {
+            const savedProfile = localStorage.getItem('linkfolioProfile');
+            
+            // Hide loading, show appropriate state
+            document.getElementById('portfolio-loading').classList.add('hidden');
+            
+            if (savedProfile) {
+                userProfile = JSON.parse(savedProfile);
+                displayPortfolio();
+            } else {
+                document.getElementById('no-profile').classList.remove('hidden');
+            }
+        }
+
+        function displayPortfolio() {
+            if (!userProfile) return;
+
+            // Show portfolio display
+            document.getElementById('portfolio-display').classList.remove('hidden');
+            document.getElementById('no-profile').classList.add('hidden');
+
+            // Update header
+            document.getElementById('portfolio-name').innerHTML = `
+                ${userProfile.firstName}
+                <span class="block bg-gradient-to-r from-red-700 to-red-900 bg-clip-text text-transparent">
+                    ${userProfile.lastName}
+                </span>
+            `;
+            document.getElementById('portfolio-phone').textContent = userProfile.phone;
+            document.getElementById('portfolio-email').textContent = userProfile.email;
+            document.getElementById('portfolio-location').textContent = userProfile.location;
+
+            // Update avatar
+            const avatar = document.getElementById('portfolio-avatar');
+            if (userProfile.profilePicture) {
+                avatar.innerHTML = `<img src="${userProfile.profilePicture}" class="w-48 h-48 rounded-full object-cover border-4 border-red-200 shadow-lg" alt="Profile">`;
+            } else {
+                avatar.innerHTML = `<span class="text-6xl font-bold text-red-700">${userProfile.firstName[0]}${userProfile.lastName[0]}</span>`;
+            }
+
+            // Update objective
+            document.getElementById('portfolio-objective').textContent = userProfile.objective;
+
+            // Update education
+            const educationContainer = document.getElementById('portfolio-education');
+            educationContainer.innerHTML = userProfile.education.map(edu => `
+                <div class="border-l-4 border-red-500 pl-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <h3 class="text-xl font-semibold text-gray-900">${edu.level}</h3>
+                        ${edu.grade ? `<span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">${edu.grade}</span>` : ''}
+                    </div>
+                    <p class="text-lg font-medium text-gray-700 mb-1">${edu.institution}</p>
+                    <p class="text-gray-600">
+                        ${edu.degree || ''}
+                        ${edu.startYear && edu.endYear ? ` • ${edu.startYear} - ${edu.endYear}` : ''}
+                    </p>
+                </div>
+            `).join('');
+
+            // Update experience
+            const experienceContainer = document.getElementById('portfolio-experience');
+            experienceContainer.innerHTML = userProfile.experience.map(exp => `
+                <div class="border-l-4 border-red-500 pl-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-semibold text-gray-900">${exp.role}</h3>
+                        <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                            ${exp.startDate} - ${exp.endDate || 'Present'}
+                        </span>
+                    </div>
+                    <p class="text-lg font-medium text-red-700 mb-2">${exp.company}</p>
+                    <p class="text-gray-600">${exp.description || ''}</p>
+                </div>
+            `).join('');
+
+            // Update projects
+            const projectsContainer = document.getElementById('portfolio-projects');
+            projectsContainer.innerHTML = userProfile.projects.map(project => `
+                <div class="border border-gray-200 rounded-lg p-6 hover:shadow-md transition-all duration-300">
+                    <div class="flex items-start justify-between mb-3">
+                        <h3 class="text-xl font-semibold text-gray-900">${project.title}</h3>
+                        <div class="flex gap-2">
+                            ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-red-600 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>` : ''}
+                            ${project.demoLink ? `<a href="${project.demoLink}" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-red-600 transition-colors"><i data-lucide="external-link" class="w-5 h-5"></i></a>` : ''}
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">${project.description || ''}</p>
+                    ${project.techStack ? `<div class="flex flex-wrap gap-2">
+                        ${project.techStack.split(',').map(tech => `<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">${tech.trim()}</span>`).join('')}
+                    </div>` : ''}
+                </div>
+            `).join('');
+
+            // Update skills
+            const skillsContainer = document.getElementById('portfolio-skills');
+            skillsContainer.innerHTML = userProfile.skills.map(skill => `
+                <span class="bg-gradient-to-r from-red-100 to-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-medium">${skill}</span>
+            `).join('');
+
+            // Update jobs
+            const jobsContainer = document.getElementById('portfolio-jobs');
+            jobsContainer.innerHTML = userProfile.interestedJobs.map(job => `
+                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-red-50 transition-all duration-300">
+                    <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                    <span class="font-medium text-gray-700">${job}</span>
+                </div>
+            `).join('');
+
+            // Reinitialize icons
+            lucide.createIcons();
+        }
+
+        // Initialize with home page
+        showPage('home');
+    </script>
+</body>
+</html>

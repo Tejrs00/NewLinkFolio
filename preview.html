@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkFolio - Complete User Flow Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #fef2f2, #fff7ed, #fefce8);
+        }
+        
+        .step-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .step-card.active {
+            border-color: #dc2626;
+            background: linear-gradient(135deg, #fef2f2, #ffffff);
+        }
+        
+        .preview-section {
+            display: none;
+        }
+        
+        .preview-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="glass-effect border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center justify-between mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-red-700 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">LF</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-2xl font-bold gradient-text">LinkFolio</h1>
+                        <span class="text-xs text-gray-600 font-medium">JSSATE Bengaluru</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Steps -->
+            <div class="flex items-center gap-4">
+                <button onclick="showStep('signup')" class="step-nav px-4 py-2 rounded-lg transition-colors" data-step="signup">
+                    Signup
+                </button>
+                <button onclick="showStep('profile')" class="step-nav px-4 py-2 rounded-lg transition-colors" data-step="profile">
+                    Profile Setup
+                </button>
+                <button onclick="showStep('portfolio')" class="step-nav px-4 py-2 rounded-lg transition-colors" data-step="portfolio">
+                    Portfolio
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen">
+        <!-- Step Overview -->
+        <div class="bg-white py-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">
+                        LinkFolio <span class="gradient-text">Complete User Flow</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Experience the complete journey from signup to a beautiful professional portfolio
+                    </p>
+                </div>
+
+                <!-- Step Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <!-- Step 1: Signup -->
+                    <div class="step-card bg-white rounded-xl shadow-lg p-8 border-2 border-gray-200" onclick="showStep('signup')">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="user-plus" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">1. Signup</h3>
+                            <p class="text-gray-600 mb-4">Create your account with username, email, and password</p>
+                            <div class="text-sm text-gray-500">
+                                • Form validation<br>
+                                • Password confirmation<br>
+                                • Auto-redirect to profile setup
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Profile Setup -->
+                    <div class="step-card bg-white rounded-xl shadow-lg p-8 border-2 border-gray-200" onclick="showStep('profile')">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="user-cog" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">2. Profile Setup</h3>
+                            <p class="text-gray-600 mb-4">Complete your professional profile in 6 steps</p>
+                            <div class="text-sm text-gray-500">
+                                • Profile picture upload<br>
+                                • Personal information<br>
+                                • Education, experience, projects<br>
+                                • Skills, certifications, hobbies
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Portfolio -->
+                    <div class="step-card bg-white rounded-xl shadow-lg p-8 border-2 border-gray-200" onclick="showStep('portfolio')">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="briefcase" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">3. Portfolio</h3>
+                            <p class="text-gray-600 mb-4">View your beautiful professional portfolio</p>
+                            <div class="text-sm text-gray-500">
+                                • Dynamic data display<br>
+                                • Professional layout<br>
+                                • Responsive design<br>
+                                • Interactive sections
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Sections -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Signup Preview -->
+            <div id="signup-preview" class="preview-section">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Signup Page Preview</h3>
+                    
+                    <!-- Signup Form Mockup -->
+                    <div class="max-w-md mx-auto">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <span class="text-3xl font-bold text-white">LF</span>
+                            </div>
+                            <h2 class="text-3xl font-bold text-gray-900 mb-2">
+                                Join <span class="gradient-text">LinkFolio</span>
+                            </h2>
+                            <p class="text-gray-600">Create your account and start building your professional network</p>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- Username Field -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i data-lucide="user" class="h-5 w-5 text-gray-400"></i>
+                                    </div>
+                                    <input type="text" placeholder="Enter your username" 
+                                           class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                </div>
+                            </div>
+
+                            <!-- Email Field -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i data-lucide="mail" class="h-5 w-5 text-gray-400"></i>
+                                    </div>
+                                    <input type="email" placeholder="Enter your email" 
+                                           class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                </div>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i data-lucide="lock" class="h-5 w-5 text-gray-400"></i>
+                                    </div>
+                                    <input type="password" placeholder="Enter your password" 
+                                           class="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                                    <button class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <i data-lucide="eye" class="h-5 w-5 text-gray-400"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button class="w-full bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 flex items-center justify-center gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                                Create Account
+                            </button>
+                        </div>
+
+                        <div class="mt-6 text-center">
+                            <p class="text-gray-600">
+                                Already have an account? <a href="#" class="font-medium text-red-700 hover:text-red-800">Sign in here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Setup Preview -->
+            <div id="profile-preview" class="preview-section">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Profile Setup Preview</h3>
+                    
+                    <!-- Progress Steps -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3 px-4 py-2 rounded-lg bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-red-600">
+                                    <i data-lucide="user" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-medium">Personal Info</span>
+                            </div>
+                            <div class="w-8 h-0.5 mx-2 bg-red-500"></div>
+                            <div class="flex items-center gap-3 px-4 py-2 rounded-lg bg-red-100 text-red-700">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center bg-white text-red-600">
+                                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-medium">Education</span>
+                            </div>
+                            <div class="w-8 h-0.5 mx-2 bg-gray-200"></div>
+                            <div class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-500">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-200">
+                                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-medium">Experience</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Picture Upload -->
+                    <div class="bg-gray-50 rounded-xl p-6 border-2 border-dashed border-gray-300 mb-8">
+                        <div class="text-center">
+                            <div class="w-32 h-32 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-red-200 shadow-lg">
+                                <i data-lucide="camera" class="w-12 h-12 text-red-600"></i>
+                            </div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Profile Picture</h4>
+                            <p class="text-gray-600 mb-4">Upload a professional photo of yourself</p>
+                            <button class="bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center gap-2 mx-auto">
+                                <i data-lucide="upload" class="w-5 h-5"></i>
+                                Upload Photo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Form Fields -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                            <input type="text" placeholder="Enter your first name" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                            <input type="text" placeholder="Enter your last name" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" placeholder="Enter your email" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" placeholder="Enter your phone number" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                            <input type="text" placeholder="e.g., Bangalore, Karnataka - 560060" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-white">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Objective *</label>
+                            <textarea rows="4" placeholder="Write a brief objective about your career goals and aspirations..." 
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none bg-white"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex items-center justify-between mt-8 pt-6 border-t border-gray-200">
+                        <button class="px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-gray-200 text-gray-700 hover:bg-gray-300">
+                            Previous
+                        </button>
+                        <button class="bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200">
+                            Next Step
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Preview -->
+            <div id="portfolio-preview" class="preview-section">
+                <div class="hero-gradient rounded-xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Portfolio Preview</h3>
+                    
+                    <!-- Header Section -->
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-12 mb-8">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold text-gray-900 mb-6 leading-tight">
+                                    John
+                                    <span class="block gradient-text">Doe</span>
+                                </h1>
+                                <div class="flex flex-wrap items-center gap-6 text-gray-600 text-lg">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xl">📞</span>
+                                        <span>+91 9876543210</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xl">✉️</span>
+                                        <span>john.doe@jssate.ac.in</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-xl">📍</span>
+                                        <span>Bangalore, Karnataka - 560060</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ml-12">
+                                <div class="w-48 h-48 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center overflow-hidden border-4 border-red-200 shadow-lg">
+                                    <span class="text-6xl font-bold text-red-700">JD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Two Column Layout -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Left Column -->
+                        <div class="lg:col-span-2 space-y-8">
+                            <!-- Objective Section -->
+                            <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">Objective</h2>
+                                <p class="text-gray-700 leading-relaxed">
+                                    Passionate Computer Science Engineering student with a strong foundation in software development and problem-solving. 
+                                    Seeking opportunities to apply technical skills in real-world projects while contributing to innovative solutions.
+                                </p>
+                            </div>
+
+                            <!-- Education Section -->
+                            <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-6">Education</h2>
+                                <div class="space-y-6">
+                                    <div class="border-l-4 border-red-500 pl-6">
+                                        <div class="flex items-center gap-3 mb-2">
+                                            <h3 class="text-xl font-semibold text-gray-900">Engineering</h3>
+                                            <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">CGPA: 8.5</span>
+                                        </div>
+                                        <p class="text-lg font-medium text-gray-700 mb-1">JSS Academy of Technical Education</p>
+                                        <p class="text-gray-600">Computer Science Engineering • 2022 - 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Experience Section -->
+                            <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <i data-lucide="briefcase" class="w-6 h-6 text-red-600"></i>
+                                    <h2 class="text-2xl font-bold text-gray-900">Experience</h2>
+                                </div>
+                                <div class="space-y-6">
+                                    <div class="border-l-4 border-red-500 pl-6">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h3 class="text-xl font-semibold text-gray-900">Software Development Intern</h3>
+                                            <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">Jun 2024 - Aug 2024</span>
+                                        </div>
+                                        <p class="text-lg font-medium text-red-700 mb-2">TechCorp Solutions</p>
+                                        <p class="text-gray-600">Developed full-stack web applications using React and Node.js.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="space-y-8">
+                            <!-- Skills Section -->
+                            <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-6">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <i data-lucide="star" class="w-6 h-6 text-red-600"></i>
+                                    <h2 class="text-xl font-bold text-gray-900">Skills</h2>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-gradient-to-r from-red-100 to-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-medium">JavaScript</span>
+                                    <span class="bg-gradient-to-r from-red-100 to-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-medium">React</span>
+                                    <span class="bg-gradient-to-r from-red-100 to-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-medium">Node.js</span>
+                                    <span class="bg-gradient-to-r from-red-100 to-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-medium">Python</span>
+                                    <span class="bg-gradient-to-r from-red-100 to-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-medium">MongoDB</span>
+                                </div>
+                            </div>
+
+                            <!-- Interested Jobs Section -->
+                            <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-6">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <i data-lucide="briefcase" class="w-6 h-6 text-red-600"></i>
+                                    <h2 class="text-xl font-bold text-gray-900">Interested Jobs</h2>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-red-50 transition-all duration-300">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="font-medium text-gray-700">Software Engineer</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-red-50 transition-all duration-300">
+                                        <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                        <span class="font-medium text-gray-700">Full Stack Developer</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="bg-white py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Key Features</h2>
+                <p class="text-xl text-gray-600">Everything you need for a professional portfolio</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="upload" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Profile Picture Upload</h3>
+                    <p class="text-gray-600">Upload and preview your professional photo with validation</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="layers" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Multi-Step Form</h3>
+                    <p class="text-gray-600">Organized 6-step profile setup with progress tracking</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="smartphone" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Responsive Design</h3>
+                    <p class="text-gray-600">Perfect on desktop, tablet, and mobile devices</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="palette" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Consistent Styling</h3>
+                    <p class="text-gray-600">Beautiful red gradient theme throughout all pages</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="zap" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Smooth Animations</h3>
+                    <p class="text-gray-600">Subtle transitions and loading states for better UX</p>
+                </div>
+
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="database" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Data Persistence</h3>
+                    <p class="text-gray-600">Profile data saved and displayed dynamically</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-12 h-12 bg-gradient-to-r from-red-600 to-red-700 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">LF</span>
+                </div>
+                <h3 class="text-2xl font-bold">LinkFolio</h3>
+            </div>
+            <p class="text-gray-400 mb-4">Professional Network Platform for JSS Academy of Technical Education</p>
+            <p class="text-sm text-gray-500">Complete user flow: Signup → Profile Setup → Portfolio Display</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Step navigation functionality
+        function showStep(step) {
+            // Hide all preview sections
+            document.querySelectorAll('.preview-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all step cards
+            document.querySelectorAll('.step-card').forEach(card => {
+                card.classList.remove('active');
+            });
+
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.step-nav').forEach(nav => {
+                nav.classList.remove('bg-red-100', 'text-red-700');
+                nav.classList.add('text-gray-600', 'hover:text-red-700');
+            });
+
+            // Show selected preview section
+            document.getElementById(step + '-preview').classList.add('active');
+
+            // Add active class to corresponding step card
+            const stepCards = document.querySelectorAll('.step-card');
+            const stepIndex = ['signup', 'profile', 'portfolio'].indexOf(step);
+            if (stepIndex !== -1) {
+                stepCards[stepIndex].classList.add('active');
+            }
+
+            // Add active class to corresponding nav button
+            const navButton = document.querySelector(`[data-step="${step}"]`);
+            if (navButton) {
+                navButton.classList.remove('text-gray-600', 'hover:text-red-700');
+                navButton.classList.add('bg-red-100', 'text-red-700');
+            }
+
+            // Scroll to preview section
+            document.getElementById(step + '-preview').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Initialize with signup step
+        showStep('signup');
+
+        // Add hover effects to step cards
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

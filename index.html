@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkFolio - Professional Network Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #fef2f2, #fff7ed, #fefce8);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navbar -->
+    <nav class="glass-effect border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center justify-between mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <a href="/" class="flex items-center space-x-3">
+                    <img 
+                        src="/jss logo.png" 
+                        alt="JSS Academy of Technical Education Logo" 
+                        class="h-12 w-auto object-contain"
+                    />
+                    <div class="flex flex-col">
+                        <h1 class="text-2xl font-bold gradient-text">
+                            PrepLink
+                        </h1>
+                        <span class="text-xs text-gray-600 font-medium">JSSATE Bengaluru</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-8">
+                <ul class="flex font-medium items-center gap-6">
+                    <li>
+                        <a href="/" class="flex items-center gap-2 text-gray-700 hover:text-red-700 transition-colors px-3 py-2 rounded-lg hover:bg-red-50">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/browse" class="flex items-center gap-2 text-gray-700 hover:text-red-700 transition-colors px-3 py-2 rounded-lg hover:bg-red-50">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            Browse
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Auth Section -->
+                <div class="flex items-center gap-3">
+                    <a href="/login">
+                        <button class="text-gray-700 hover:text-red-700 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors">
+                            Login
+                        </button>
+                    </a>
+                    <a href="/signup">
+                        <button class="bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white px-6 py-2 rounded-lg font-medium transition-all duration-200">
+                            Sign Up
+                        </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile menu button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="p-2 text-gray-700 hover:text-red-600 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100 hidden">
+            <div class="px-4 py-4 space-y-2">
+                <a href="/" class="flex items-center gap-2 text-gray-700 hover:text-red-700 transition-colors px-3 py-2 rounded-lg hover:bg-red-50">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    Home
+                </a>
+                <a href="/browse" class="flex items-center gap-2 text-gray-700 hover:text-red-700 transition-colors px-3 py-2 rounded-lg hover:bg-red-50">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                    Browse
+                </a>
+                
+                <div class="pt-4 border-t border-gray-100 space-y-2">
+                    <a href="/login" class="block">
+                        <button class="w-full text-left text-gray-700 hover:text-red-700 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors">
+                            Login
+                        </button>
+                    </a>
+                    <a href="/signup" class="block">
+                        <button class="w-full bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white px-3 py-2 rounded-lg font-medium transition-all duration-200">
+                            Sign Up
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <div id="sidebar" class="w-64 transition-all duration-300 bg-white border-r border-gray-200 min-h-screen sticky top-16">
+            <div class="p-4">
+                <!-- Sidebar Header -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-r from-red-600 to-red-700 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">LF</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-gray-900">LinkFolio</h2>
+                    </div>
+                    <button id="sidebar-toggle" class="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="space-y-2">
+                    <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 bg-gradient-to-r from-red-600 to-red-700 text-white shadow-md" data-tab="Portfolio">
+                        <i data-lucide="user" class="w-5 h-5 flex-shrink-0"></i>
+                        <span class="font-medium">Portfolio</span>
+                    </button>
+                    <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-red-700" data-tab="AlumniLink">
+                        <i data-lucide="users" class="w-5 h-5 flex-shrink-0"></i>
+                        <span class="font-medium">AlumniLink</span>
+                    </button>
+                    <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-red-700" data-tab="Messaging">
+                        <i data-lucide="message-square" class="w-5 h-5 flex-shrink-0"></i>
+                        <span class="font-medium">Messaging</span>
+                    </button>
+                    <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-red-700" data-tab="Notification">
+                        <i data-lucide="bell" class="w-5 h-5 flex-shrink-0"></i>
+                        <span class="font-medium">Notification</span>
+                    </button>
+                    <button class="sidebar-tab w-full flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 text-gray-700 hover:bg-gray-100 hover:text-red-700" data-tab="Edit Portfolio">
+                        <i data-lucide="edit-3" class="w-5 h-5 flex-shrink-0"></i>
+                        <span class="font-medium">Edit Portfolio</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1">
+            <div class="hero-gradient min-h-screen">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+                    <!-- Portfolio Content -->
+                    <div id="portfolio-content" class="space-y-8">
+                        <!-- Header Section -->
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-12">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold text-gray-900 mb-6 leading-tight">
+                                        Arjun
+                                        <span class="block bg-gradient-to-r from-red-700 to-red-900 bg-clip-text text-transparent">
+                                            Sharma
+                                        </span>
+                                    </h1>
+                                    <div class="flex flex-wrap items-center gap-6 text-gray-600 text-lg">
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-xl">📞</span>
+                                            <span>+91 9876543210</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-xl">✉️</span>
+                                            <span>arjun.sharma@jssate.ac.in</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-xl">📍</span>
+                                            <span>Bangalore, Karnataka - 560060</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ml-12">
+                                    <div class="w-48 h-48 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center overflow-hidden border-4 border-red-200 shadow-lg">
+                                        <span class="text-6xl font-bold text-red-700">AS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Objective Section -->
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">Objective</h2>
+                            <p class="text-gray-700 leading-relaxed">
+                                Passionate Computer Science Engineering student with a strong foundation in software development and problem-solving. 
+                                Seeking opportunities to apply technical skills in real-world projects while contributing to innovative solutions. 
+                                Experienced in web development technologies including React, Node.js, and Python. 
+                                Committed to continuous learning and professional growth in the technology sector. 
+                                Strong communication skills and ability to work effectively in team environments. 
+                                Looking forward to contributing to meaningful projects that make a positive impact on society.
+                            </p>
+                        </div>
+
+                        <!-- Education Section -->
+                        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-6">Education</h2>
+                            <div class="space-y-6">
+                                <!-- Engineering -->
+                                <div class="border-l-4 border-red-500 pl-6">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-semibold text-gray-900">Engineering</h3>
+                                        <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">CGPA: 8.5</span>
+                                    </div>
+                                    <p class="text-lg font-medium text-gray-700 mb-1">JSS Academy of Technical Education</p>
+                                    <p class="text-gray-600">Computer Science Engineering • 2022 - 2026</p>
+                                </div>
+
+                                <!-- 12th/PU -->
+                                <div class="border-l-4 border-red-500 pl-6">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-semibold text-gray-900">12th/PU</h3>
+                                        <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">92.8%</span>
+                                    </div>
+                                    <p class="text-lg font-medium text-gray-700 mb-1">Delhi Public School, Bangalore</p>
+                                    <p class="text-gray-600">Science Stream • 2020 - 2022</p>
+                                </div>
+
+                                <!-- 10th/SLC -->
+                                <div class="border-l-4 border-red-500 pl-6">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <h3 class="text-xl font-semibold text-gray-900">10th/SLC</h3>
+                                        <span class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">95.2%</span>
+                                    </div>
+                                    <p class="text-lg font-medium text-gray-700 mb-1">Delhi Public School, Bangalore</p>
+                                    <p class="text-gray-600">General Studies • 2018 - 2020</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other Tabs Content -->
+                    <div id="other-content" class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-8 hidden">
+                        <div class="text-center py-12">
+                            <div class="w-24 h-24 bg-gradient-to-r from-red-100 to-red-200 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <span class="text-4xl">🎯</span>
+                            </div>
+                            <h2 id="workspace-title" class="text-2xl font-bold text-gray-900 mb-4">
+                                Workspace
+                            </h2>
+                            <p id="workspace-description" class="text-gray-600 text-lg mb-6">
+                                This is where your content will be displayed.
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">
+                                    Coming Soon
+                                </span>
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                                    Under Development
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            mobileMenuIcon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+            lucide.createIcons();
+        });
+
+        // Sidebar toggle
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarIcon = sidebarToggle.querySelector('i');
+
+        sidebarToggle.addEventListener('click', () => {
+            const isCollapsed = sidebar.classList.contains('w-16');
+            if (isCollapsed) {
+                sidebar.classList.remove('w-16');
+                sidebar.classList.add('w-64');
+                sidebarIcon.setAttribute('data-lucide', 'x');
+            } else {
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-16');
+                sidebarIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // Sidebar tab functionality
+        const sidebarTabs = document.querySelectorAll('.sidebar-tab');
+        const portfolioContent = document.getElementById('portfolio-content');
+        const otherContent = document.getElementById('other-content');
+        const workspaceTitle = document.getElementById('workspace-title');
+        const workspaceDescription = document.getElementById('workspace-description');
+
+        sidebarTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                sidebarTabs.forEach(t => {
+                    t.classList.remove('bg-gradient-to-r', 'from-red-600', 'to-red-700', 'text-white', 'shadow-md');
+                    t.classList.add('text-gray-700', 'hover:bg-gray-100', 'hover:text-red-700');
+                });
+
+                // Add active class to clicked tab
+                tab.classList.remove('text-gray-700', 'hover:bg-gray-100', 'hover:text-red-700');
+                tab.classList.add('bg-gradient-to-r', 'from-red-600', 'to-red-700', 'text-white', 'shadow-md');
+
+                // Show/hide content based on tab
+                const tabName = tab.getAttribute('data-tab');
+                if (tabName === 'Portfolio') {
+                    portfolioContent.classList.remove('hidden');
+                    otherContent.classList.add('hidden');
+                } else {
+                    portfolioContent.classList.add('hidden');
+                    otherContent.classList.remove('hidden');
+                    workspaceTitle.textContent = `${tabName} Workspace`;
+                    workspaceDescription.textContent = `This is where your ${tabName.toLowerCase()} content will be displayed.`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
